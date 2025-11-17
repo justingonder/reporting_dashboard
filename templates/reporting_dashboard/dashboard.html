@@ -1,0 +1,53 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+  <h1>Reporting Dashboard</h1>
+
+  <h2>Unassigned Articles</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Journal</th>
+        <th>Article</th>
+        <th>Days Waiting</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in unassigned_report %}
+        <tr style="background-color: {{ item.color }};">
+          <td>{{ item.article.journal.name }}</td>
+          <td><a href="{% url 'submission_article' item.article.pk %}">{{ item.article.title }}</a></td>
+          <td>{{ item.days }}</td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="3">No unassigned articles.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Articles with Completed Reviews Awaiting Decision</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Journal</th>
+        <th>Article</th>
+        <th>Days Waiting</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in review_report %}
+        <tr style="background-color: {{ item.color }};">
+          <td>{{ item.article.journal.name }}</td>
+          <td><a href="{% url 'submission_article' item.article.pk %}">{{ item.article.title }}</a></td>
+          <td>{{ item.days }}</td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="3">No articles awaiting decision.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
